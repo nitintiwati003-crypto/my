@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavana — Discover What's New</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F8F6F2;
+    --bg-white: #FFFFFF;
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --accent: #C94B2B;
+    --accent-light: #F5EAE6;
+    --accent-dark: #9E3620;
+    --border: #E5E2DC;
+    --card-bg: #FFFFFF;
+    --nav-bg: rgba(248,246,242,0.95);
+    --badge: #1A1A1A;
+    --badge-text: #F8F6F2;
+    --success: #2D6A4F;
+    --warning: #B5451B;
+  }
+
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px; height: 64px;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); text-decoration: none; flex-shrink: 0; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; flex: 1; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; padding: 6px 12px; border-radius: 6px;
+    transition: background .15s, color .15s;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--border); color: var(--text); }
+  .nav-search {
+    flex: 1; max-width: 340px;
+    position: relative;
+  }
+  .nav-search input {
+    width: 100%; padding: 8px 36px 8px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-white); font-size: 14px; color: var(--text);
+    font-family: 'Inter', sans-serif;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .nav-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,75,43,.12); }
+  .nav-search svg { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; cursor: pointer; font-size: 13px; font-weight: 500;
+    color: var(--text); font-family: 'Inter', sans-serif; transition: background .15s;
+    text-decoration: none;
+  }
+  .nav-btn:hover { background: var(--border); }
+  .cart-btn { background: var(--badge); color: var(--badge-text); border-color: var(--badge); }
+  .cart-btn:hover { background: #333; }
+  .cart-count {
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 1px 5px; border-radius: 10px; min-width: 18px; text-align: center;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D1810 100%);
+    color: #fff; padding: 80px 5%;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,75,43,.3) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 16px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 em { font-style: italic; color: #FFCFBB; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,.7); margin-bottom: 28px; max-width: 420px; }
+  .hero-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none;
+    padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s, transform .1s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.25);
+    padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 16px; text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .hero-card .emoji { font-size: 28px; margin-bottom: 8px; }
+  .hero-card .label { font-size: 12px; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+  .hero-card .value { font-size: 18px; font-weight: 700; }
+
+  /* SECTIONS */
+  section { padding: 64px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; }
+  .see-all { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .see-all:hover { text-decoration: underline; }
+
+  /* CATEGORIES */
+  .categories-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .cat-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 12px; text-align: center; cursor: pointer;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+    text-decoration: none; color: var(--text);
+  }
+  .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(201,75,43,.12); }
+  .cat-card.active { border-color: var(--accent); background: var(--accent-light); }
+  .cat-icon { font-size: 28px; margin-bottom: 8px; }
+  .cat-name { font-size: 13px; font-weight: 500; }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;
+  }
+  .product-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; transition: transform .15s, box-shadow .15s; cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .product-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative;
+    background: var(--bg); overflow: hidden;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .3s ease;
+    position: absolute; inset: 0;
+  }
+  .product-card:hover .product-img img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute; top: 10px; left: 10px;
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .badge-new { background: var(--badge); color: var(--badge-text); }
+  .badge-sale { background: var(--accent); color: #fff; }
+  .badge-hot { background: #E97316; color: #fff; }
+  .product-fav {
+    position: absolute; top: 10px; right: 10px;
+    background: #fff; border: 1px solid var(--border); border-radius: 50%;
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .15s;
+    font-size: 16px;
+  }
+  .product-fav:hover { background: var(--accent-light); }
+  .product-fav.liked { background: var(--accent-light); border-color: var(--accent); }
+  .product-info { padding: 14px 16px 16px; }
+  .product-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 4px; }
+  .product-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+  .product-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+  .stars { color: #F59E0B; font-size: 12px; }
+  .rating-count { font-size: 11px; color: var(--text-muted); }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .price-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; margin-left: 4px; }
+  .add-to-cart {
+    background: var(--badge); color: var(--badge-text); border: none;
+    padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .add-to-cart:hover { background: #333; transform: scale(1.02); }
+  .add-to-cart:active { transform: scale(0.98); }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+    background: transparent; font-size: 13px; cursor: pointer; font-family: 'Inter', sans-serif;
+    font-weight: 500; color: var(--text-muted); transition: background .15s, border-color .15s, color .15s;
+  }
+  .filter-btn.active { background: var(--badge); color: var(--badge-text); border-color: var(--badge); }
+  .filter-btn:hover:not(.active) { border-color: var(--text-muted); color: var(--text); }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    background: var(--badge); color: var(--badge-text); border-radius: 16px;
+    padding: 36px 48px; display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .promo-text h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 6px; }
+  .promo-text p { color: rgba(255,255,255,.65); font-size: 15px; }
+  .promo-code {
+    background: rgba(255,255,255,.12); border: 1px dashed rgba(255,255,255,.3);
+    border-radius: 8px; padding: 10px 20px; font-size: 20px; font-weight: 700;
+    letter-spacing: .08em; cursor: pointer;
+  }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -440px; width: 420px; height: 100vh;
+    background: var(--bg-white); z-index: 201; box-shadow: -8px 0 32px rgba(0,0,0,.12);
+    transition: right .3s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-head {
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-head h3 { font-size: 18px; font-weight: 700; }
+  .close-cart {
+    background: none; border: none; cursor: pointer; font-size: 20px; color: var(--text-muted);
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: background .15s;
+  }
+  .close-cart:hover { background: var(--border); color: var(--text); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-img { font-size: 36px; background: var(--bg); border-radius: 8px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cart-item-details { flex: 1; }
+  .cart-item-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .cart-item-price { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .cart-qty {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 4px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
+    background: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+    transition: background .1s;
+  }
+  .qty-btn:hover { background: var(--border); }
+  .qty-val { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+  .remove-item { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px; }
+  .remove-item:hover { color: var(--accent); }
+  .cart-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .checkout-btn {
+    width: 100%; background: var(--accent); color: #fff; border: none;
+    padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s;
+  }
+  .checkout-btn:hover { background: var(--accent-dark); }
+  .empty-cart { text-align: center; padding: 48px 0; color: var(--text-muted); }
+  .empty-cart .emoji { font-size: 40px; margin-bottom: 12px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--badge); color: var(--badge-text); padding: 12px 20px;
+    border-radius: 10px; font-size: 14px; font-weight: 500; z-index: 300;
+    transition: transform .3s cubic-bezier(.4,0,.2,1); box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  footer {
+    background: var(--badge); color: rgba(255,255,255,.75);
+    padding: 48px 5% 24px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+  .footer-brand .logo { color: #fff; font-size: 20px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; margin-top: 12px; color: rgba(255,255,255,.5); }
+  .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); margin-bottom: 12px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,.65); text-decoration: none; margin-bottom: 6px; transition: color .15s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.4); }
+  .pay-icons { display: flex; gap: 8px; align-items: center; }
+  .pay-chip {
+    background: rgba(255,255,255,.1); border-radius: 4px; padding: 4px 10px;
+    font-size: 11px; font-weight: 600; color: rgba(255,255,255,.6);
+  }
+
+  /* PRODUCT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg-white); border-radius: 16px; padding: 32px;
+    max-width: 640px; width: 90%; max-height: 85vh; overflow-y: auto;
+    position: relative; transform: scale(.96); transition: transform .2s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--border); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-img { font-size: 80px; text-align: center; margin-bottom: 20px; background: var(--bg); border-radius: 12px; padding: 24px; }
+  .modal-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .modal-cat { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 12px; }
+  .modal-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .modal-price { font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 20px; }
+  .modal-add {
+    width: 100%; background: var(--accent); color: #fff; border: none;
+    padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .modal-add:hover { background: var(--accent-dark); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .promo-banner { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 16px; }
+    section { padding: 40px 16px; }
+    .hero { padding: 48px 16px; }
+    .hero h1 { font-size: 32px; }
+    .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Bha<span>vana</span></a>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#products" onclick="scrollTo('#products')">Shop</a>
+      <a href="#deals">Deals</a>
+      <a href="#">About</a>
+    </div>
+    <div class="nav-search">
+      <input type="text" placeholder="Search products…" id="searchInput" oninput="handleSearch(this.value)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showWishlist()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="wishlistCount">0</span>
+      </button>
+      <button class="nav-btn cart-btn" onclick="toggleCart()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">✦ Summer Collection 2025</span>
+      <h1>Find Your<br><em>Perfect Style</em><br>This Season</h1>
+      <p>Thousands of curated products from top brands — delivered to your door in 2 days.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Shop Now →</a>
+        <a href="#deals" class="btn-ghost">View Deals</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="emoji">📦</div>
+        <div class="label">Products</div>
+        <div class="value">12,000+</div>
+      </div>
+      <div class="hero-card">
+        <div class="emoji">⚡</div>
+        <div class="label">Fast Delivery</div>
+        <div class="value">2 Days</div>
+      </div>
+      <div class="hero-card">
+        <div class="emoji">⭐</div>
+        <div class="label">Rating</div>
+        <div class="value">4.9/5</div>
+      </div>
+      <div class="hero-card">
+        <div class="emoji">↩️</div>
+        <div class="label">Returns</div>
+        <div class="value">30 Days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Browse Categories</h2>
+      <a href="#" class="see-all">View all →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="#" class="cat-card active" onclick="filterCategory(event,'All')">
+        <div class="cat-icon">🛍️</div>
+        <div class="cat-name">All</div>
+      </a>
+      <a href="#" class="cat-card" onclick="filterCategory(event,'Fashion')">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Fashion</div>
+      </a>
+      <a href="#" class="cat-card" onclick="filterCategory(event,'Electronics')">
+        <div class="cat-icon">💻</div>
+        <div class="cat-name">Electronics</div>
+      </a>
+      <a href="#" class="cat-card" onclick="filterCategory(event,'Home')">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">Home</div>
+      </a>
+      <a href="#" class="cat-card" onclick="filterCategory(event,'Beauty')">
+        <div class="cat-icon">💄</div>
+        <div class="cat-name">Beauty</div>
+      </a>
+      <a href="#" class="cat-card" onclick="filterCategory(event,'Sports')">
+        <div class="cat-icon">⚽</div>
+        <div class="cat-name">Sports</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="padding-top: 0;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 id="productsTitle">Featured Products</h2>
+      <span id="productCount" style="font-size:13px; color:var(--text-muted);"></span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSort(event,'all')">All</button>
+      <button class="filter-btn" onclick="filterSort(event,'new')">New Arrivals</button>
+      <button class="filter-btn" onclick="filterSort(event,'sale')">On Sale</button>
+      <button class="filter-btn" onclick="filterSort(event,'price-low')">Price: Low</button>
+      <button class="filter-btn" onclick="filterSort(event,'price-high')">Price: High</button>
+      <button class="filter-btn" onclick="filterSort(event,'rating')">Top Rated</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="deals">
+  <div class="section-inner">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h2>🔥 Summer Sale — Up to 50% Off</h2>
+        <p>Limited time offer. Use code at checkout. Ends midnight Sunday.</p>
+      </div>
+      <div>
+        <div class="promo-code" onclick="copyCode()">NOVA50</div>
+        <p style="font-size:11px; color:rgba(255,255,255,.4); text-align:center; margin-top:6px;">Click to copy</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Bha<span style="color:var(--accent)">vana</span></a>
+        <p>Your trusted online destination for fashion, electronics, home goods, and more. Free delivery on orders above ₹499.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Sale</a>
+        <a href="#">Brands</a>
+        <a href="#">Gift Cards</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Help Centre</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Size Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Bhavana. All rights reserved.</p>
+      <div class="pay-icons">
+        <span class="pay-chip">Visa</span>
+        <span class="pay-chip">Mastercard</span>
+        <span class="pay-chip">UPI</span>
+        <span class="pay-chip">Razorpay</span>
+        <span class="pay-chip">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const products = [
+  // Electronics
+  { id:1,  name:"Premium Wireless Headphones",   cat:"Electronics", emoji:"🎧", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", price:2499,  oldPrice:4999,  rating:4.8, reviews:1240, badge:"sale", desc:"Over-ear noise cancelling headphones with 30hr battery, premium sound, and foldable design." },
+  { id:2,  name:"Smart Watch Pro",                cat:"Electronics", emoji:"⌚", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", price:5999,  oldPrice:8999,  rating:4.9, reviews:2100, badge:"hot",  desc:"1.45\" AMOLED display, SpO2 monitor, GPS, 7-day battery. Water resistant up to 50m." },
+  { id:3,  name:"4K Action Camera",               cat:"Electronics", emoji:"📷", img:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80", price:7999,  oldPrice:11999, rating:4.8, reviews:1560, badge:"sale", desc:"4K 60fps, HyperSmooth 4.0 stabilization, waterproof to 10m. Includes mounting accessories." },
+  { id:4,  name:"Bluetooth Speaker Mini",         cat:"Electronics", emoji:"🔊", img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80", price:1299,  oldPrice:1999,  rating:4.6, reviews:870,  badge:"sale", desc:"360° sound, IPX7 waterproof, 12hr playtime. Perfect for outdoors. Available in 5 colors." },
+  { id:5,  name:"Mechanical Keyboard RGB",        cat:"Electronics", emoji:"⌨️", img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80", price:3499,  oldPrice:null,  rating:4.7, reviews:640,  badge:"new",  desc:"TKL layout, Cherry MX Red switches, per-key RGB. Aluminium top plate. USB-C detachable cable." },
+  { id:6,  name:"Laptop Stand Aluminium",         cat:"Electronics", emoji:"💻", img:"https://images.unsplash.com/photo-1593640408182-31c228ea01c4?w=400&q=80", price:1599,  oldPrice:2499,  rating:4.5, reviews:420,  badge:"sale", desc:"Adjustable height 5–20cm. Compatible with all 11\"–17\" laptops. Folds flat for travel." },
+  { id:7,  name:"USB-C Hub 7-in-1",               cat:"Electronics", emoji:"🔌", img:"https://images.unsplash.com/photo-1625948515291-69613efd103f?w=400&q=80", price:1199,  oldPrice:null,  rating:4.6, reviews:510,  badge:"new",  desc:"4K HDMI, 3x USB-A, SD card, TF card, 100W PD. Plug and play. No drivers required." },
+  { id:8,  name:"Wireless Charging Pad",          cat:"Electronics", emoji:"🔋", img:"https://images.unsplash.com/photo-1586495777744-4e6232bf5d5b?w=400&q=80", price:799,   oldPrice:1299,  rating:4.5, reviews:390,  badge:"sale", desc:"15W fast wireless charging. Compatible with all Qi devices. LED indicator. Anti-slip base." },
+  // Fashion
+  { id:9,  name:"Floral Summer Dress",            cat:"Fashion", emoji:"👗", img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80", price:1299, oldPrice:null,  rating:4.7, reviews:580,  badge:"new",  desc:"Lightweight floral midi dress. Perfect for summer outings. Available in S, M, L, XL." },
+  { id:10, name:"Leather Crossbody Bag",          cat:"Fashion", emoji:"👜", img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80", price:1799, oldPrice:null,  rating:4.7, reviews:430,  badge:"new",  desc:"Genuine pebbled leather. Adjustable strap, gold-tone hardware. Fits essentials perfectly." },
+  { id:11, name:"Men's Formal Shirt",             cat:"Fashion", emoji:"👔", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80", price:899,  oldPrice:null,  rating:4.5, reviews:380,  badge:"new",  desc:"100% premium cotton. Wrinkle-resistant. Available in white, blue, and grey. Slim fit." },
+  { id:12, name:"Slim Fit Chinos",                cat:"Fashion", emoji:"👖", img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&q=80", price:1199, oldPrice:1799,  rating:4.6, reviews:520,  badge:"sale", desc:"Stretch cotton blend. Machine washable. Available in khaki, navy, olive, and black. Sizes 28–38." },
+  { id:13, name:"Women's Kurti Set",              cat:"Fashion", emoji:"👘", img:"https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=80", price:999,  oldPrice:null,  rating:4.8, reviews:760,  badge:"new",  desc:"Rayon fabric, block print design. Includes matching palazzo pants. Hand-wash recommended." },
+  { id:14, name:"Oversized Hoodie",               cat:"Fashion", emoji:"🧥", img:"https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400&q=80", price:1499, oldPrice:2199,  rating:4.7, reviews:910,  badge:"sale", desc:"400 GSM fleece, drop-shoulder fit. Kangaroo pocket, ribbed cuffs. Available XS–3XL." },
+  { id:15, name:"Aviator Sunglasses",             cat:"Fashion", emoji:"🕶️", img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&q=80", price:699,  oldPrice:999,   rating:4.6, reviews:340,  badge:"sale", desc:"Polarised UV400 lenses, stainless steel frame. Includes microfibre pouch and hard case." },
+  { id:16, name:"Canvas Sneakers",                cat:"Fashion", emoji:"👟", img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&q=80", price:1099, oldPrice:null,  rating:4.5, reviews:470,  badge:"new",  desc:"100% cotton canvas upper, vulcanised rubber sole. Unisex design. Sizes UK 4–11." },
+  // Home
+  { id:17, name:"Minimalist Table Lamp",          cat:"Home", emoji:"🪔", img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&q=80", price:899,  oldPrice:null,  rating:4.5, reviews:340,  badge:"new",  desc:"Wooden base with frosted glass shade. Warm white 3000K light. Perfect bedside companion." },
+  { id:18, name:"Scented Soy Candle Set",         cat:"Home", emoji:"🕯️", img:"https://images.unsplash.com/photo-1602607144535-12e2d2b5e67c?w=400&q=80", price:549,  oldPrice:null,  rating:4.6, reviews:270,  badge:"new",  desc:"Set of 3 hand-poured soy wax candles. Lavender, sandalwood, and vanilla. 40hr burn time each." },
+  { id:19, name:"Non-Stick Cookware Set",         cat:"Home", emoji:"🍳", img:"https://images.unsplash.com/photo-1584990347449-a5d9f800a783?w=400&q=80", price:2999, oldPrice:4999,  rating:4.8, reviews:1080, badge:"sale", desc:"5-piece set: fry pan, saucepan, kadai, tawa, lid. PFOA-free granite coating. Induction safe." },
+  { id:20, name:"Bamboo Cutting Board",           cat:"Home", emoji:"🪵", img:"https://images.unsplash.com/photo-1594226801341-41427b4e5c22?w=400&q=80", price:399,  oldPrice:599,   rating:4.5, reviews:210,  badge:"sale", desc:"Extra-large 45×30cm. Juice groove, built-in handles. Antibacterial bamboo. Dishwasher safe." },
+  { id:21, name:"Memory Foam Pillow",             cat:"Home", emoji:"🛏️", img:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80", price:799,  oldPrice:null,  rating:4.7, reviews:650,  badge:"new",  desc:"Contour design for neck support. Breathable bamboo cover. Hypoallergenic. Standard size." },
+  { id:22, name:"Air Purifier Compact",           cat:"Home", emoji:"💨", img:"https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80", price:3499, oldPrice:4999,  rating:4.8, reviews:920,  badge:"sale", desc:"HEPA H13 filter, covers 200 sq ft. 3 fan speeds, sleep mode, PM2.5 sensor. Ultra-quiet." },
+  { id:23, name:"Ceramic Dinner Set (12pc)",      cat:"Home", emoji:"🍽️", img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=400&q=80", price:1899, oldPrice:2999,  rating:4.6, reviews:380,  badge:"sale", desc:"Microwave and dishwasher safe. Minimalist white with gold rim. 4 dinner plates, bowls, mugs." },
+  { id:24, name:"Indoor Plant Pot Set",           cat:"Home", emoji:"🪴", img:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&q=80", price:649,  oldPrice:null,  rating:4.7, reviews:290,  badge:"new",  desc:"Set of 3 terracotta pots with drainage holes. Sizes S, M, L. Includes drip trays." },
+  // Beauty
+  { id:25, name:"Vitamin C Serum",                cat:"Beauty", emoji:"✨", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", price:649,  oldPrice:999,   rating:4.8, reviews:890,  badge:"sale", desc:"20% Vitamin C with Hyaluronic Acid. Brightens, firms, and evens skin tone. All skin types." },
+  { id:26, name:"Matte Lipstick Trio",            cat:"Beauty", emoji:"💄", img:"https://images.unsplash.com/photo-1586495777744-4e6232bf5d5b?w=400&q=80", price:499,  oldPrice:799,   rating:4.8, reviews:1050, badge:"sale", desc:"Long-lasting matte formula. 3 shades: nude, rose, and berry. Cruelty-free & vegan." },
+  { id:27, name:"Retinol Night Cream",            cat:"Beauty", emoji:"🌙", img:"https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=80", price:899,  oldPrice:null,  rating:4.7, reviews:540,  badge:"new",  desc:"0.3% retinol with peptides and niacinamide. Reduces fine lines overnight. 50ml jar." },
+  { id:28, name:"Micellar Water Cleanser",        cat:"Beauty", emoji:"💧", img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80", price:349,  oldPrice:499,   rating:4.6, reviews:720,  badge:"sale", desc:"400ml. Removes makeup, oil and impurities in one step. No-rinse formula. Alcohol-free." },
+  { id:29, name:"Rose Gold Makeup Brushes",       cat:"Beauty", emoji:"🖌️", img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80", price:799,  oldPrice:1299,  rating:4.7, reviews:430,  badge:"sale", desc:"12-piece set. Synthetic taklon bristles. Rose gold aluminium ferrule. Vegan and cruelty-free." },
+  { id:30, name:"Hair Serum Argan Oil",           cat:"Beauty", emoji:"💆", img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80", price:449,  oldPrice:null,  rating:4.6, reviews:310,  badge:"new",  desc:"100ml. Moroccan argan oil blend. Tames frizz, adds shine, reduces breakage. All hair types." },
+  { id:31, name:"SPF 50 Sunscreen",               cat:"Beauty", emoji:"☀️", img:"https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80", price:299,  oldPrice:449,   rating:4.8, reviews:1200, badge:"sale", desc:"Lightweight gel formula. PA++++ broad spectrum. Non-greasy, no white cast. 50ml tube." },
+  { id:32, name:"Eyeshadow Palette 18 Shades",    cat:"Beauty", emoji:"👁️", img:"https://images.unsplash.com/photo-1583241475880-083f84372725?w=400&q=80", price:599,  oldPrice:899,   rating:4.7, reviews:670,  badge:"sale", desc:"Matte, shimmer, and glitter finishes. Highly pigmented, long-wearing. Cruelty-free." },
+  // Sports
+  { id:33, name:"Running Shoes X1",               cat:"Sports", emoji:"👟", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80", price:3499, oldPrice:4999,  rating:4.6, reviews:720,  badge:"sale", desc:"Lightweight mesh upper, responsive foam midsole. Great for road running. Sizes 6–12." },
+  { id:34, name:"Yoga Mat Pro",                   cat:"Sports", emoji:"🧘", img:"https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&q=80", price:1199, oldPrice:1899,  rating:4.7, reviews:610,  badge:"sale", desc:"6mm thick non-slip natural rubber mat. Alignment lines, carry strap included. 183×61cm." },
+  { id:35, name:"Resistance Bands Set",           cat:"Sports", emoji:"💪", img:"https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&q=80", price:599,  oldPrice:999,   rating:4.7, reviews:840,  badge:"sale", desc:"5 resistance levels: 10–50 lbs. Anti-snap latex. Includes door anchor, ankle straps, guide." },
+  { id:36, name:"Adjustable Dumbbell 20kg",       cat:"Sports", emoji:"🏋️", img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", price:4999, oldPrice:6999,  rating:4.8, reviews:490,  badge:"sale", desc:"Quick-adjust dial system. Replaces 15 dumbbells. Anti-roll design. 2–20kg in 2kg increments." },
+  { id:37, name:"Cycling Helmet",                 cat:"Sports", emoji:"🪖", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80", price:1899, oldPrice:null,  rating:4.6, reviews:320,  badge:"new",  desc:"CPSC certified. 22 vents for airflow. Adjustable fit dial. Reflective strip. 260g. S/M/L." },
+  { id:38, name:"Sports Water Bottle 1L",         cat:"Sports", emoji:"🚰", img:"https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&q=80", price:499,  oldPrice:699,   rating:4.7, reviews:560,  badge:"sale", desc:"BPA-free Tritan. Leak-proof flip lid. Wide mouth for ice. Fits standard cup holders." },
+  { id:39, name:"Jump Rope Speed",                cat:"Sports", emoji:"🪢", img:"https://images.unsplash.com/photo-1434682772747-f16d3ea162c3?w=400&q=80", price:299,  oldPrice:null,  rating:4.5, reviews:280,  badge:"new",  desc:"Ball-bearing handles for smooth spin. Adjustable cable length 2.8m. Suitable for all levels." },
+  { id:40, name:"Fitness Tracker Band",           cat:"Sports", emoji:"📊", img:"https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&q=80", price:1499, oldPrice:2499,  rating:4.6, reviews:930,  badge:"sale", desc:"24/7 heart rate, SpO2, sleep tracking. 7-day battery. IP68 waterproof. iOS & Android." },
+  // More Electronics
+  { id:41, name:"Noise Cancelling Earbuds",       cat:"Electronics", emoji:"🎵", img:"https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80", price:3999, oldPrice:5999,  rating:4.8, reviews:1380, badge:"sale", desc:"ANC earbuds, 6hr + 24hr case. Multipoint pairing, transparency mode, IPX4 splash proof." },
+  { id:42, name:"Portable Power Bank 20000mAh",   cat:"Electronics", emoji:"🔋", img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80", price:1799, oldPrice:2699,  rating:4.7, reviews:760,  badge:"sale", desc:"20W PD fast charge. Charges 2 devices simultaneously. LED display. Airline approved." },
+  { id:43, name:"Smart LED Bulb (4-pack)",        cat:"Electronics", emoji:"💡", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80", price:899,  oldPrice:null,  rating:4.6, reviews:430,  badge:"new",  desc:"WiFi enabled, works with Alexa & Google Home. 16 million colors, 800 lumen. E27 base." },
+  { id:44, name:"Webcam 4K Autofocus",            cat:"Electronics", emoji:"📹", img:"https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&q=80", price:2999, oldPrice:4499,  rating:4.7, reviews:580,  badge:"sale", desc:"4K 30fps or 1080p 60fps. AI autofocus, built-in stereo mic with noise cancellation. USB-C." },
+  // More Fashion & Home & Sports & Beauty
+  { id:45, name:"Silk Scrunchie Set",             cat:"Fashion", emoji:"🎀", img:"https://images.unsplash.com/photo-1612198273689-b4ebb54c0a32?w=400&q=80", price:349,  oldPrice:null,  rating:4.6, reviews:280,  badge:"new",  desc:"Set of 6 mulberry silk scrunchies. Reduces hair breakage and creases. Pastel colour palette." },
+  { id:46, name:"Stainless Steel Water Bottle",   cat:"Home",    emoji:"🫙", img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&q=80", price:599,  oldPrice:899,   rating:4.8, reviews:1100, badge:"sale", desc:"750ml double-wall vacuum. Keeps cold 24hr, hot 12hr. BPA-free lid. 8 colour options." },
+  { id:47, name:"Gym Bag Duffel",                 cat:"Sports",  emoji:"🎒", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80", price:1299, oldPrice:null,  rating:4.6, reviews:370,  badge:"new",  desc:"35L capacity. Wet/dry compartment, shoe pocket, padded shoulder strap. Water-resistant." },
+  { id:48, name:"Face Roller Jade",               cat:"Beauty",  emoji:"🪨", img:"https://images.unsplash.com/photo-1614159102710-c0d0e7de3a08?w=400&q=80", price:399,  oldPrice:599,   rating:4.7, reviews:450,  badge:"sale", desc:"Genuine jade stone roller. Reduces puffiness, improves circulation. Includes gua sha tool." },
+];
+
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+let wishlist = new Set(JSON.parse(localStorage.getItem('wishlist') || '[]'));
+let activeCategory = 'All';
+let activeSort = 'all';
+let searchQuery = '';
+
+function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+function saveWishlist() { localStorage.setItem('wishlist', JSON.stringify([...wishlist])); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const items = document.getElementById('cartItems');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+  if (cart.length === 0) {
+    items.innerHTML = '<div class="empty-cart"><div class="emoji">🛒</div><p>Your cart is empty</p></div>';
+    return;
+  }
+  items.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-details">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem(${item.id})">🗑</button>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  saveCart(); updateCartUI();
+  showToast('✓ Added to cart — ' + p.name);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  saveCart(); updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  saveCart(); updateCartUI();
+  showToast('Removed from cart');
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function toggleFav(id, btn) {
+  if (wishlist.has(id)) { wishlist.delete(id); btn.classList.remove('liked'); showToast('Removed from wishlist'); }
+  else { wishlist.add(id); btn.classList.add('liked'); showToast('❤️ Saved to wishlist'); }
+  saveWishlist();
+  document.getElementById('wishlistCount').textContent = wishlist.size;
+}
+
+function showWishlist() { showToast(`❤️ ${wishlist.size} items in your wishlist`); }
+
+function getFilteredProducts() {
+  let list = products.filter(p => {
+    const catMatch = activeCategory === 'All' || p.cat === activeCategory;
+    const searchMatch = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.cat.toLowerCase().includes(searchQuery.toLowerCase());
+    return catMatch && searchMatch;
+  });
+  if (activeSort === 'new') list = list.filter(p => p.badge === 'new');
+  else if (activeSort === 'sale') list = list.filter(p => p.badge === 'sale');
+  else if (activeSort === 'price-low') list = [...list].sort((a,b) => a.price - b.price);
+  else if (activeSort === 'price-high') list = [...list].sort((a,b) => b.price - a.price);
+  else if (activeSort === 'rating') list = [...list].sort((a,b) => b.rating - a.rating);
+  return list;
+}
+
+function renderProducts() {
+  const list = getFilteredProducts();
+  document.getElementById('productCount').textContent = list.length + ' products';
+  document.getElementById('productsGrid').innerHTML = list.length === 0
+    ? '<p style="color:var(--text-muted); grid-column:1/-1; padding: 40px 0;">No products found.</p>'
+    : list.map(p => `
+      <div class="product-card" onclick="openModal(${p.id})">
+        <div class="product-img">
+          ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge === 'new' ? 'New' : p.badge === 'sale' ? 'Sale' : '🔥 Hot'}</span>` : ''}
+          <span class="product-fav ${wishlist.has(p.id) ? 'liked' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id}, this)">
+            ${wishlist.has(p.id) ? '❤️' : '🤍'}
+          </span>
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <div class="product-cat">${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))}</span>
+            <span class="rating-count">${p.rating} (${p.reviews.toLocaleString()})</span>
+          </div>
+          <div class="product-bottom">
+            <div>
+              <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+              ${p.oldPrice ? `<span class="price-old">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+            </div>
+            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})">+ Cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+}
+
+function filterCategory(e, cat) {
+  e.preventDefault();
+  activeCategory = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.getElementById('productsTitle').textContent = cat === 'All' ? 'Featured Products' : cat;
+  renderProducts();
+}
+
+function filterSort(e, sort) {
+  activeSort = sort;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  renderProducts();
+}
+
+function handleSearch(val) {
+  searchQuery = val;
+  renderProducts();
+}
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  const discount = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : null;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-img" style="padding:0; height:240px; overflow:hidden; border-radius:12px; margin-bottom:20px;"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='${p.emoji}'; this.parentElement.style.fontSize='80px'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center';"></div>
+    <div class="modal-cat">${p.cat}</div>
+    <div class="modal-name">${p.name}</div>
+    <div class="product-rating" style="margin-bottom:12px;">
+      <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+      <span class="rating-count">${p.rating} · ${p.reviews.toLocaleString()} reviews</span>
+    </div>
+    <div class="modal-desc">${p.desc}</div>
+    <div class="modal-price">
+      ₹${p.price.toLocaleString('en-IN')}
+      ${p.oldPrice ? `<span class="price-old" style="font-size:16px; margin-left:8px;">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+      ${discount ? `<span style="font-size:13px; color:var(--success); margin-left:8px; font-weight:600;">${discount}% off</span>` : ''}
+    </div>
+    <button class="modal-add" onclick="addToCart(${p.id}); closeModalDirect();">Add to Cart →</button>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
+function closeModalDirect() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function checkout() {
+  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  showToast(`✅ Order placed! Total: ₹${total.toLocaleString('en-IN')}`);
+  cart = []; saveCart(); updateCartUI(); toggleCart();
+}
+
+function copyCode() {
+  navigator.clipboard?.writeText('NOVA50').catch(() => {});
+  showToast('✓ Code NOVA50 copied!');
+}
+
+// Init
+document.getElementById('wishlistCount').textContent = wishlist.size;
+updateCartUI();
+renderProducts();
+</script>
+</body>
+</html>
